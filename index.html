@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSDB Explorer - Belajar Database dengan JavaScript</title>
+    <meta name="description" content="Aplikasi interaktif untuk mempelajari seluk-beluk database yang dapat dipadukan dengan JavaScript. Dilengkapi dengan simulator visual dan taman bermain kode.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>JSDB <span>Explorer</span></h1>
+                    <p>Database & JS Masterclass</p>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#db-list" class="nav-item" data-tab="db-list">
+                    <i class="fa-solid fa-list"></i>
+                    <span>Daftar Database</span>
+                </a>
+                <a href="#playground" class="nav-item" data-tab="playground">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <span>Simulator Interaktif</span>
+                </a>
+                <a href="#comparison" class="nav-item" data-tab="comparison">
+                    <i class="fa-solid fa-code-compare"></i>
+                    <span>Perbandingan DB</span>
+                </a>
+                <a href="#quiz" class="nav-item" data-tab="quiz">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Kuis Evaluasi</span>
+                </a>
+            </nav>
+            
+            <div class="footer-info">
+                <p>Membantu developer JS memahami seluk-beluk penyimpanan data.</p>
+                <div class="badge">v1.0.0</div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-title">
+                    <h2 id="page-title">Dashboard Utama</h2>
+                    <p id="page-subtitle">Selamat datang di JSDB Explorer. Pilih menu di samping untuk mulai belajar.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="theme-toggle-btn" title="Ganti Tema">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- TAB CONTENT: DASHBOARD -->
+            <section id="dashboard-tab" class="tab-content active">
+                <div class="welcome-banner">
+                    <div class="banner-text">
+                        <h2>Kuasai Integrasi Database dengan JavaScript 🚀</h2>
+                        <p>Dari penyimpanan browser sederhana seperti LocalStorage hingga database server skala besar seperti PostgreSQL dan MongoDB. Pelajari kapan harus menggunakannya, bagaimana cara kerjanya, dan cara mengintegrasikannya dalam ekosistem JS.</p>
+                        <a href="#playground" class="cta-btn btn-primary" onclick="switchTab('playground')">
+                            Mulai Simulator <i class="fa-solid fa-play"></i>
+                        </a>
+                    </div>
+                    <div class="banner-visual">
+                        <div class="db-stack-animation">
+                            <div class="stack-layer layer-postgres" data-db="PostgreSQL"><i class="fa-solid fa-database"></i> SQL</div>
+                            <div class="stack-layer layer-mongo" data-db="MongoDB"><i class="fa-solid fa-leaf"></i> NoSQL</div>
+                            <div class="stack-layer layer-redis" data-db="Redis"><i class="fa-solid fa-bolt"></i> In-Memory</div>
+                            <div class="stack-layer layer-idb" data-db="IndexedDB"><i class="fa-solid fa-box-open"></i> Client-Side</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Mengapa JavaScript Butuh Database?</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="card-icon blue"><i class="fa-solid fa-desktop"></i></div>
+                        <h4>Penyimpanan Klien (Client-Side)</h4>
+                        <p>Digunakan langsung di browser pengguna. Cocok untuk menyimpan preferensi user, data offline (PWA), atau cache sementara demi performa kilat.</p>
+                        <span class="db-tag">LocalStorage</span>
+                        <span class="db-tag">IndexedDB</span>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon green"><i class="fa-solid fa-server"></i></div>
+                        <h4>Penyimpanan Server (Server-Side)</h4>
+                        <p>Diakses via runtime Node.js/Bun/Deno. Menyimpan data aplikasi persisten secara aman, relasi kompleks, transaksi bisnis, dan user credential.</p>
+                        <span class="db-tag">PostgreSQL</span>
+                        <span class="db-tag">MongoDB</span>
+                        <span class="db-tag">SQLite</span>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon gold"><i class="fa-solid fa-cloud-bolt"></i></div>
+                        <h4>Real-time & Caching</h4>
+                        <p>Digunakan untuk kebutuhan sinkronisasi real-time antar pengguna atau caching query database berat untuk respon super cepat.</p>
+                        <span class="db-tag">Redis</span>
+                        <span class="db-tag">Firebase Firestore</span>
+                    </div>
+                </div>
+
+                <div class="quick-stats-row">
+                    <div class="stat-box">
+                        <span class="stat-num" id="db-count">7</span>
+                        <span class="stat-label">Database Dipelajari</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">5+</span>
+                        <span class="stat-label">Simulator Interaktif</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">100%</span>
+                        <span class="stat-label">Berbasis JavaScript</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: DAFTAR DATABASE -->
+            <section id="db-list-tab" class="tab-content">
+                <div class="search-filter-bar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="db-search" placeholder="Cari database (contoh: MongoDB, SQL)...">
+                    </div>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="all">Semua</button>
+                        <button class="filter-btn" data-filter="client">Client-Side</button>
+                        <button class="filter-btn" data-filter="server">Server-Side</button>
+                        <button class="filter-btn" data-filter="sql">SQL / Relasional</button>
+                        <button class="filter-btn" data-filter="nosql">NoSQL / Non-Relasional</button>
+                    </div>
+                </div>
+
+                <div class="db-cards-grid" id="db-cards-container">
+                    <!-- DB cards will be injected dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: SIMULATOR INTERAKTIF -->
+            <section id="playground-tab" class="tab-content">
+                <div class="playground-layout">
+                    <!-- Selector DB Simulator -->
+                    <div class="simulator-selector">
+                        <h4>Pilih Simulator Database:</h4>
+                        <div class="selector-buttons">
+                            <button class="sim-btn active" data-sim="localstorage">
+                                <i class="fa-solid fa-box"></i>
+                                <div>
+                                    <h5>LocalStorage</h5>
+                                    <p>Key-Value Store Browser</p>
+                                </div>
+                            </button>
+                            <button class="sim-btn" data-sim="indexeddb">
+                                <i class="fa-solid fa-folder-open"></i>
+                                <div>
+                                    <h5>IndexedDB</h5>
+                                    <p>Browser Object DB</p>
+                                </div>
+                            </button>
+                            <button class="sim-btn" data-sim="sqlite">
+                                <i class="fa-solid fa-feather-alt"></i>
+                                <div>
+                                    <h5>SQLite</h5>
+                                    <p>Lightweight SQL DB</p>
+                                </div>
+                            </button>
+                            <button class="sim-btn" data-sim="mongodb">
+                                <i class="fa-solid fa-leaf"></i>
+                                <div>
+                                    <h5>MongoDB</h5>
+                                    <p>NoSQL Document DB</p>
+                                </div>
+                            </button>
+                            <button class="sim-btn" data-sim="redis">
+                                <i class="fa-solid fa-bolt"></i>
+                                <div>
+                                    <h5>Redis</h5>
+                                    <p>In-Memory Cache & Key-Value</p>
+                                </div>
+                            </button>
+                            <button class="sim-btn" data-sim="postgres-join">
+                                <i class="fa-solid fa-circle-nodes"></i>
+                                <div>
+                                    <h5>SQL Joins (PostgreSQL)</h5>
+                                    <p>Relational SQL Visualizer</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Playground Panel -->
+                    <div class="simulator-panel">
+                        <!-- LOCALSTORAGE SIMULATOR -->
+                        <div id="sim-localstorage" class="sim-view active">
+                            <div class="sim-header-desc">
+                                <h3><i class="fa-solid fa-box"></i> Simulator LocalStorage</h3>
+                                <p>LocalStorage menyimpan data berpasangan key-value secara sinkron. Data tetap bertahan meskipun browser ditutup. Hanya dapat menyimpan tipe data string.</p>
+                            </div>
+                            
+                            <div class="sim-workspace">
+                                <div class="sim-inputs">
+                                    <h4>Operasi Database</h4>
+                                    <div class="input-group">
+                                        <label for="ls-key">Key (Kunci)</label>
+                                        <input type="text" id="ls-key" placeholder="Contoh: tema, username">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="ls-value">Value (Nilai)</label>
+                                        <input type="text" id="ls-value" placeholder="Contoh: dark, budi_developer">
+                                    </div>
+                                    <div class="btn-group-row">
+                                        <button class="btn btn-action" id="btn-ls-set"><i class="fa-solid fa-plus"></i> setItem()</button>
+                                        <button class="btn btn-action" id="btn-ls-get"><i class="fa-solid fa-download"></i> getItem()</button>
+                                        <button class="btn btn-action btn-danger" id="btn-ls-remove"><i class="fa-solid fa-trash"></i> removeItem()</button>
+                                        <button class="btn btn-action btn-secondary" id="btn-ls-clear"><i class="fa-solid fa-xmark"></i> clear()</button>
+                                    </div>
+                                </div>
+
+                                <div class="sim-visuals">
+                                    <h4>Representasi Penyimpanan Memori</h4>
+                                    <div class="storage-box ls-storage" id="ls-storage-visual">
+                                        <!-- Visual cards of LS entries will appear here -->
+                                        <div class="empty-placeholder">Belum ada data dalam LocalStorage simulator ini. Masukkan key dan value di kiri untuk membuat!</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-terminal">
+                                <div class="terminal-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="terminal-title">Code Console & Output</span>
+                                </div>
+                                <div class="terminal-body">
+                                    <pre><code class="language-js" id="ls-code-display">// Jalankan operasi untuk melihat kode di sini...</code></pre>
+                                    <div class="terminal-output" id="ls-output-display">> Menunggu input...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- INDEXEDDB SIMULATOR -->
+                        <div id="sim-indexeddb" class="sim-view">
+                            <div class="sim-header-desc">
+                                <h3><i class="fa-solid fa-folder-open"></i> Simulator IndexedDB</h3>
+                                <p>IndexedDB adalah database transaksional NoSQL berbasis objek di dalam browser. Mampu menampung data terstruktur dalam jumlah besar, termasuk binary data (Blob), dan berjalan secara Asynchronous.</p>
+                            </div>
+                            
+                            <div class="sim-workspace">
+                                <div class="sim-inputs">
+                                    <h4>Object Store: <code>users</code></h4>
+                                    <div class="input-group">
+                                        <label for="idb-name">Nama Lengkap</label>
+                                        <input type="text" id="idb-name" placeholder="Contoh: Ani Budianti">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="idb-email">Email</label>
+                                        <input type="email" id="idb-email" placeholder="Contoh: ani@example.com">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="idb-role">Peran</label>
+                                        <select id="idb-role">
+                                            <option value="Developer">Developer</option>
+                                            <option value="UI/UX Designer">UI/UX Designer</option>
+                                            <option value="Product Manager">Product Manager</option>
+                                            <option value="Data Scientist">Data Scientist</option>
+                                        </select>
+                                    </div>
+                                    <div class="btn-group-row">
+                                        <button class="btn btn-action" id="btn-idb-add"><i class="fa-solid fa-user-plus"></i> Tambah User</button>
+                                        <button class="btn btn-action btn-secondary" id="btn-idb-list"><i class="fa-solid fa-rotate"></i> Refresh Data</button>
+                                    </div>
+                                    <hr class="sim-divider">
+                                    <div class="input-group">
+                                        <label for="idb-search-id">Cari/Hapus berdasarkan ID</label>
+                                        <div class="input-with-button">
+                                            <input type="number" id="idb-search-id" placeholder="ID (angka)" min="1">
+                                            <button class="btn btn-icon" id="btn-idb-get" title="Cari data"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                            <button class="btn btn-icon btn-danger" id="btn-idb-delete" title="Hapus data"><i class="fa-solid fa-trash"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="sim-visuals">
+                                    <h4>Daftar Object Store: <code>users</code> (Database: <code>AppDB</code>)</h4>
+                                    <div class="table-container">
+                                        <table class="sim-table" id="idb-table-visual">
+                                            <thead>
+                                                <tr>
+                                                    <th>Key (ID)</th>
+                                                    <th>Nama</th>
+                                                    <th>Email</th>
+                                                    <th>Peran</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Row injected by JS -->
+                                            </tbody>
+                                        </table>
+                                        <div class="empty-placeholder" id="idb-empty-placeholder">Belum ada record di IndexedDB.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-terminal">
+                                <div class="terminal-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="terminal-title">Code Console & Output (Menggunakan Dexie.js / API Asli)</span>
+                                </div>
+                                <div class="terminal-body">
+                                    <pre><code class="language-js" id="idb-code-display">// Klik 'Tambah User' untuk melihat implementasi IndexedDB API...</code></pre>
+                                    <div class="terminal-output" id="idb-output-display">> Menunggu instruksi...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SQLITE SIMULATOR -->
+                        <div id="sim-sqlite" class="sim-view">
+                            <div class="sim-header-desc">
+                                <h3><i class="fa-solid fa-feather-alt"></i> Simulator SQLite (SQL Ringkas)</h3>
+                                <p>SQLite merupakan database relasional ter-embed. Semua tabel disimpan dalam satu file lokal. Di lingkungan Node.js, developer biasa menggunakan <code>better-sqlite3</code> atau <code>sqlite3</code>.</p>
+                            </div>
+                            
+                            <div class="sim-workspace sqlite-layout">
+                                <div class="sql-console-panel">
+                                    <div class="sql-input-area">
+                                        <div class="sql-label-row">
+                                            <h4>Ketik Query SQL di Sini</h4>
+                                            <div class="sql-presets">
+                                                <button class="preset-btn" data-sql="SELECT * FROM students;">SELECT Semua</button>
+                                                <button class="preset-btn" data-sql="INSERT INTO students (name, major, grade) VALUES ('Deni', 'Informatika', 3.85);">INSERT Baru</button>
+                                                <button class="preset-btn" data-sql="SELECT * FROM students WHERE grade > 3.5;">SELECT Filter</button>
+                                            </div>
+                                        </div>
+                                        <div class="sql-textarea-wrapper">
+                                            <textarea id="sql-editor" spellcheck="false">SELECT * FROM students;</textarea>
+                                            <button class="btn btn-primary" id="btn-run-sql"><i class="fa-solid fa-play"></i> Jalankan SQL</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="sql-result-area">
+                                        <h4>Hasil Query SQL</h4>
+                                        <div class="table-container" id="sql-table-container">
+                                            <!-- Result table will be created here -->
+                                            <table class="sim-table" id="sql-result-table">
+                                                <thead><tr><th>name</th><th>major</th><th>grade</th></tr></thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="sql-schema-panel">
+                                    <h4>Skema Database (SQLite)</h4>
+                                    <div class="schema-box">
+                                        <h5>Tabel: <code>students</code></h5>
+                                        <ul class="schema-cols">
+                                            <li><span class="col-name">id</span> <span class="col-type">INTEGER PRIMARY KEY AUTOINCREMENT</span></li>
+                                            <li><span class="col-name">name</span> <span class="col-type">TEXT NOT NULL</span></li>
+                                            <li><span class="col-name">major</span> <span class="col-type">TEXT</span></li>
+                                            <li><span class="col-name">grade</span> <span class="col-type">REAL</span></li>
+                                        </ul>
+                                    </div>
+                                    <button class="btn btn-secondary btn-sm" id="btn-reset-sqlite"><i class="fa-solid fa-undo"></i> Reset Database</button>
+                                </div>
+                            </div>
+
+                            <div class="code-terminal">
+                                <div class="terminal-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="terminal-title">Implementasi di Node.js (better-sqlite3)</span>
+                                </div>
+                                <div class="terminal-body">
+                                    <pre><code class="language-js" id="sqlite-code-display">// Contoh implementasi runtime JS:
+const Database = require('better-sqlite3');
+const db = new Database('sekolah.db');
+
+// Menjalankan query
+const stmt = db.prepare('SELECT * FROM students;');
+const students = stmt.all();
+console.log(students);</code></pre>
+                                    <div class="terminal-output" id="sqlite-output-display">> Database diinisialisasi dengan 3 data bawaan.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MONGODB SIMULATOR -->
+                        <div id="sim-mongodb" class="sim-view">
+                            <div class="sim-header-desc">
+                                <h3><i class="fa-solid fa-leaf"></i> Simulator MongoDB</h3>
+                                <p>MongoDB adalah database NoSQL berbasis dokumen (format BSON/JSON). Data disimpan dalam bentuk key-value bersarang. Sangat populer di NodeJS dengan library driver <code>mongodb</code> atau ODM <code>Mongoose</code>.</p>
+                            </div>
+                            
+                            <div class="sim-workspace mongo-layout">
+                                <div class="mongo-inputs">
+                                    <h4>Interaksi Koleksi: <code>products</code></h4>
+                                    <div class="input-group">
+                                        <label for="mongo-name">Nama Produk</label>
+                                        <input type="text" id="mongo-name" placeholder="Contoh: Keyboard Mechanical">
+                                    </div>
+                                    <div class="two-cols">
+                                        <div class="input-group">
+                                            <label for="mongo-price">Harga (Rp)</label>
+                                            <input type="number" id="mongo-price" placeholder="Contoh: 450000">
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="mongo-stock">Stok</label>
+                                            <input type="number" id="mongo-stock" placeholder="Contoh: 12">
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="mongo-tags">Tag (Pisahkan dengan koma)</label>
+                                        <input type="text" id="mongo-tags" placeholder="Contoh: aksesoris, komputer">
+                                    </div>
+                                    
+                                    <div class="btn-group-row">
+                                        <button class="btn btn-action" id="btn-mongo-insert"><i class="fa-solid fa-plus"></i> insertOne()</button>
+                                        <button class="btn btn-action btn-secondary" id="btn-mongo-find"><i class="fa-solid fa-search"></i> find() Semua</button>
+                                    </div>
+
+                                    <hr class="sim-divider">
+                                    
+                                    <div class="input-group">
+                                        <label>Query Filter Kustom (JSON)</label>
+                                        <div class="input-with-button">
+                                            <input type="text" id="mongo-query-filter" value='{ "price": { "$lt": 1000000 } }'>
+                                            <button class="btn btn-primary" id="btn-mongo-query" title="Jalankan filter find()"><i class="fa-solid fa-play"></i></button>
+                                        </div>
+                                        <small class="helper-text">Coba: <code>{ "price": { "$gt": 500000 } }</code> atau <code>{ "stock": { "$lt": 10 } }</code></small>
+                                    </div>
+                                </div>
+
+                                <div class="mongo-visuals">
+                                    <h4>Dokumen Koleksi <code>products</code> (Format JSON)</h4>
+                                    <div class="mongo-documents-list" id="mongo-docs-visual">
+                                        <!-- Documents JSON cards will be rendered here -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-terminal">
+                                <div class="terminal-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="terminal-title">Node.js Mongoose Code</span>
+                                </div>
+                                <div class="terminal-body">
+                                    <pre><code class="language-js" id="mongo-code-display">// Hubungkan ke MongoDB menggunakan Mongoose
+const mongoose = require('mongoose');
+mongoose.connect('mongodb://localhost:27017/tokodb');
+
+const ProductSchema = new mongoose.Schema({
+    name: String,
+    price: Number,
+    stock: Number,
+    tags: [String]
+});
+const Product = mongoose.model('Product', ProductSchema);</code></pre>
+                                    <div class="terminal-output" id="mongo-output-display">> Menunggu aksi dari pengguna...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- REDIS SIMULATOR -->
+                        <div id="sim-redis" class="sim-view">
+                            <div class="sim-header-desc">
+                                <h3><i class="fa-solid fa-bolt"></i> Simulator Redis (In-Memory Key-Value)</h3>
+                                <p>Redis adalah struktur data dalam memori (RAM), digunakan sebagai database, cache, dan message broker. Sangat cepat karena operasinya tidak langsung menulis ke harddisk. Mendukung fitur TTL (Time-To-Live).</p>
+                            </div>
+                            
+                            <div class="sim-workspace redis-layout">
+                                <div class="redis-inputs">
+                                    <h4>Perintah Redis CLI</h4>
+                                    <div class="input-group">
+                                        <label for="redis-key">Key</label>
+                                        <input type="text" id="redis-key" placeholder="Contoh: token:user123">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="redis-val">Value (String / JSON)</label>
+                                        <input type="text" id="redis-val" placeholder="Contoh: ActiveSessionXYZ">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="redis-ttl">TTL (Time to Live - Detik, Opsional)</label>
+                                        <input type="number" id="redis-ttl" placeholder="Contoh: 15" min="1">
+                                    </div>
+                                    
+                                    <div class="btn-group-row">
+                                        <button class="btn btn-action" id="btn-redis-set"><i class="fa-solid fa-arrow-right-to-bracket"></i> SET key value [EX]</button>
+                                        <button class="btn btn-action btn-secondary" id="btn-redis-get"><i class="fa-solid fa-arrow-rotate-left"></i> GET key</button>
+                                        <button class="btn btn-action btn-danger" id="btn-redis-del"><i class="fa-solid fa-trash-can"></i> DEL key</button>
+                                    </div>
+                                </div>
+
+                                <div class="redis-visuals">
+                                    <h4>RAM Storage (Maks. 5 item teratas)</h4>
+                                    <div class="redis-ram-container" id="redis-ram-visual">
+                                        <!-- RAM cards showing memory items, with active timer bars if TTL is set -->
+                                        <div class="empty-placeholder">Memori Redis kosong. Gunakan SET untuk menyimpan data dengan atau tanpa kedaluwarsa (TTL).</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-terminal">
+                                <div class="terminal-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="terminal-title">Kode Node.js (Library <code>redis</code> v4)</span>
+                                </div>
+                                <div class="terminal-body">
+                                    <pre><code class="language-js" id="redis-code-display">// Hubungkan ke Server Redis
+import { createClient } from 'redis';
+const client = createClient();
+await client.connect();
+
+// Operasi Set
+await client.set('kunci', 'nilai');</code></pre>
+                                    <div class="terminal-output" id="redis-output-display">> Server Redis siap di memori simulator.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- POSTGRES/SQL JOINS VISUALIZER -->
+                        <div id="sim-postgres-join" class="sim-view">
+                            <div class="sim-header-desc">
+                                <h3><i class="fa-solid fa-circle-nodes"></i> Relational SQL Joins (PostgreSQL)</h3>
+                                <p>Database relasional (seperti PostgreSQL) memisahkan entitas ke beberapa tabel terpisah yang saling mereferensikan melalui Foreign Key (FK) untuk menghindari redundansi data. Query `JOIN` menyatukannya kembali.</p>
+                            </div>
+                            
+                            <div class="sim-workspace join-layout">
+                                <div class="join-control-panel">
+                                    <h4>Pilih Jenis Join SQL:</h4>
+                                    <div class="join-selectors">
+                                        <button class="join-type-btn active" data-join="inner">
+                                            <h5>INNER JOIN</h5>
+                                            <p>Data yang berpasangan di kedua tabel</p>
+                                        </button>
+                                        <button class="join-type-btn" data-join="left">
+                                            <h5>LEFT JOIN</h5>
+                                            <p>Semua data kiri + pasangan yang ada di kanan</p>
+                                        </button>
+                                        <button class="join-type-btn" data-join="right">
+                                            <h5>RIGHT JOIN</h5>
+                                            <p>Semua data kanan + pasangan yang ada di kiri</p>
+                                        </button>
+                                    </div>
+                                    <div class="join-query-display">
+                                        <code id="join-sql-code">SELECT users.name, orders.product, orders.amount FROM users INNER JOIN orders ON users.id = orders.user_id;</code>
+                                    </div>
+                                    <button class="btn btn-primary" id="btn-animate-join"><i class="fa-solid fa-play"></i> Simulasikan Relasi & Gabungkan</button>
+                                </div>
+
+                                <div class="join-tables-visual">
+                                    <div class="tables-row">
+                                        <!-- Table 1 (Left): Users -->
+                                        <div class="table-box">
+                                            <h5>Tabel Kiri: <code>users</code></h5>
+                                            <table class="sim-table mini" id="table-join-users">
+                                                <thead><tr><th>id</th><th>name</th></tr></thead>
+                                                <tbody>
+                                                    <tr data-row-id="1"><td>1</td><td>Budi</td></tr>
+                                                    <tr data-row-id="2"><td>2</td><td>Siti</td></tr>
+                                                    <tr data-row-id="3"><td>3</td><td>Iwan</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <!-- Table 2 (Right): Orders -->
+                                        <div class="table-box">
+                                            <h5>Tabel Kanan: <code>orders</code></h5>
+                                            <table class="sim-table mini" id="table-join-orders">
+                                                <thead><tr><th>id</th><th>user_id</th><th>product</th></tr></thead>
+                                                <tbody>
+                                                    <tr data-order-id="1" data-user-ref="1"><td>101</td><td>1</td><td>Laptop</td></tr>
+                                                    <tr data-order-id="2" data-user-ref="2"><td>102</td><td>2</td><td>Mouse</td></tr>
+                                                    <tr data-order-id="3" data-user-ref="1"><td>103</td><td>1</td><td>Keyboard</td></tr>
+                                                    <tr data-order-id="4" data-user-ref="5"><td>104</td><td>5 (Tidak ada)</td><td>Monitor</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    <div class="join-result-box">
+                                        <h5>Hasil Penggabungan (Tabel Virtual Hasil Query)</h5>
+                                        <div class="table-container">
+                                            <table class="sim-table" id="table-join-result">
+                                                <thead><tr><th>users.name</th><th>orders.product</th></tr></thead>
+                                                <tbody>
+                                                    <!-- Dynamic joined rows -->
+                                                    <tr><td colspan="2" class="empty-placeholder">Klik tombol di kiri untuk mensimulasikan Join!</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-terminal">
+                                <div class="terminal-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="terminal-title">Implementasi di Node.js (Pool PostgreSQL Client)</span>
+                                </div>
+                                <div class="terminal-body">
+                                    <pre><code class="language-js">const { Pool } = require('pg');
+const pool = new Pool({ connectionString: 'postgresql://usr:pwd@host/db' });
+
+// Query Join
+const query = `
+  SELECT users.name, orders.product 
+  FROM users 
+  INNER JOIN orders ON users.id = orders.user_id
+`;
+const res = await pool.query(query);
+console.log(res.rows);</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: PERBANDINGAN DATABASE -->
+            <section id="comparison-tab" class="tab-content">
+                <div class="comparison-intro">
+                    <h3>Matriks Perbandingan Komprehensif</h3>
+                    <p>Memahami karakteristik setiap database membantu Anda memilih teknologi penyimpanan yang tepat untuk kebutuhan aplikasi JavaScript Anda.</p>
+                </div>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Database</th>
+                                <th>Jenis Model</th>
+                                <th>Lokasi Eksekusi</th>
+                                <th>Skema Data</th>
+                                <th>Kecepatan & Latensi</th>
+                                <th>Kasus Penggunaan Terbaik</th>
+                                <th>Library Pendukung di JS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="db-name-cell"><i class="fa-solid fa-box font-blue"></i> LocalStorage</td>
+                                <td>Key-Value sederhana</td>
+                                <td>Client-side (Browser)</td>
+                                <td>Bebas (String saja)</td>
+                                <td>Lambat jika data besar (Sinkron)</td>
+                                <td>Pengaturan tema, preferensi UI ringan, session state sederhana.</td>
+                                <td>Web API Bawaan (<code>localStorage</code>)</td>
+                            </tr>
+                            <tr>
+                                <td class="db-name-cell"><i class="fa-solid fa-folder-open font-cyan"></i> IndexedDB</td>
+                                <td>Object Store / NoSQL</td>
+                                <td>Client-side (Browser)</td>
+                                <td>Bebas (Object JSON terstruktur)</td>
+                                <td>Sedang-Cepat (Asinkron)</td>
+                                <td>Aplikasi PWA Offline, caching data JSON besar di browser, draft lokal.</td>
+                                <td>Dexie.js, localForage, Web API Bawaan</td>
+                            </tr>
+                            <tr>
+                                <td class="db-name-cell"><i class="fa-solid fa-feather-alt font-gold"></i> SQLite</td>
+                                <td>Relasional (SQL)</td>
+                                <td>Server-side (File Lokal) / Client (WASM)</td>
+                                <td>Ketat (Skema Skalar & Tabel)</td>
+                                <td>Sangat Cepat (Local file I/O)</td>
+                                <td>Aplikasi desktop (Electron), app server skala kecil-menengah, testing cepat.</td>
+                                <code>better-sqlite3</code>, <code>sqlite3</code>, <code>sequelize</code>, <code>prisma</code></td>
+                            </tr>
+                            <tr>
+                                <td class="db-name-cell"><i class="fa-solid fa-leaf font-green"></i> MongoDB</td>
+                                <td>Dokumen NoSQL (BSON)</td>
+                                <td>Server-side (DB Mandiri / Cloud Atlas)</td>
+                                <td>Dinamis / Skema Opsional</td>
+                                <td>Cepat (Operasi tulis-baca dokumen)</td>
+                                <td>Aplikasi web modern, startup (MERN stack), data dengan format dinamis.</td>
+                                <td><code>mongoose</code>, Driver Native <code>mongodb</code></td>
+                            </tr>
+                            <tr>
+                                <td class="db-name-cell"><i class="fa-solid fa-database font-indigo"></i> PostgreSQL</td>
+                                <td>Relasional SQL & JSON</td>
+                                <td>Server-side (DB Mandiri / Cloud Supabase)</td>
+                                <td>Sangat Ketat (Mendukung tipe data JSON)</td>
+                                <td>Sedang-Cepat (Transaksi aman, ACID)</td>
+                                <td>Aplikasi fintech, e-commerce, sistem enterprise yang butuh integritas relasi kuat.</td>
+                                <td><code>pg</code>, <code>prisma</code>, <code>sequelize</code>, <code>knex</code></td>
+                            </tr>
+                            <tr>
+                                <td class="db-name-cell"><i class="fa-solid fa-bolt font-red"></i> Redis</td>
+                                <td>In-Memory Key-Value & Cache</td>
+                                <td>Server-side</td>
+                                <td>Struktur Data (Strings, Hashes, Lists)</td>
+                                <td>Super Cepat (&lt;1 Milidetik)</td>
+                                <td>Caching query berat, manajemen token sesi user, leaderboard, pub/sub chat.</td>
+                                <td><code>redis</code>, <code>ioredis</code></td>
+                            </tr>
+                            <tr>
+                                <td class="db-name-cell"><i class="fa-solid fa-cloud font-gold"></i> Firestore</td>
+                                <td>Document DB Cloud (BaaS)</td>
+                                <td>Serverless Cloud (Google)</td>
+                                <td>Dinamis (Dokumen & Koleksi)</td>
+                                <td>Sedang (Tergantung koneksi jaringan)</td>
+                                <td>Aplikasi real-time chat, kolaborasi dokumen langsung, pengembangan serverless cepat.</td>
+                                <td>Firebase Client SDK, Admin Node.js SDK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: KUIS EVALUASI -->
+            <section id="quiz-tab" class="tab-content">
+                <div class="quiz-container">
+                    <div id="quiz-welcome-view" class="quiz-step-view active">
+                        <div class="quiz-intro-card">
+                            <div class="quiz-icon-large">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <h3>Uji Pemahaman Database Anda!</h3>
+                            <p>Kuis ini terdiri dari 5 pertanyaan pilihan ganda acak mengenai pemilihan database, sintaks integrasi JavaScript, dan pemahaman dasar database client/server-side.</p>
+                            <button class="btn btn-primary btn-large" id="btn-start-quiz">Mulai Kuis Sekarang</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-question-view" class="quiz-step-view">
+                        <div class="quiz-progress-bar-wrapper">
+                            <div class="progress-info">
+                                <span>Pertanyaan <strong id="current-q-num">1</strong> dari <strong id="total-q-num">5</strong></span>
+                                <span id="quiz-timer">Sisa Waktu: --</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="quiz-progress-fill" style="width: 20%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-card">
+                            <h4 id="question-text">Bagaimana cara menyimpan data bertipe objek ke dalam LocalStorage dengan aman?</h4>
+                            <div class="quiz-options" id="options-container">
+                                <!-- Option buttons will be generated by JS -->
+                            </div>
+                        </div>
+
+                        <div class="quiz-footer-actions">
+                            <button class="btn btn-secondary" id="btn-quit-quiz">Keluar Kuis</button>
+                            <button class="btn btn-primary" id="btn-next-question" disabled>Berikutnya <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-result-view" class="quiz-step-view">
+                        <div class="quiz-result-card">
+                            <div class="result-score-circle">
+                                <span id="result-score">80</span>
+                                <small>Skor Akhir</small>
+                            </div>
+                            <h3 id="result-title">Hebat! Pemahaman Anda Sangat Baik</h3>
+                            <p id="result-desc">Anda menjawab 4 dari 5 pertanyaan dengan benar. Anda siap memadukan JavaScript dengan database pilihan Anda!</p>
+                            
+                            <div class="quiz-summary-details" id="quiz-answers-summary">
+                                <!-- Detailed answers review -->
+                            </div>
+
+                            <button class="btn btn-primary" id="btn-restart-quiz"><i class="fa-solid fa-arrow-rotate-right"></i> Coba Kuis Lagi</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Script -->
+    <script src="app.js"></script>
+</body>
+</html>
